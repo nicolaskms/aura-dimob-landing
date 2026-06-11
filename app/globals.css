@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aura-black: #050505;
+  --aura-black-soft: #080808;
+  --aura-gold: #C8972A;
+  --aura-gold-light: #FFD250;
+  --aura-warm: #EDE8DC;
+  --aura-warm-light: #F0EDE6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--aura-black);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 5%, rgba(200, 151, 42, 0.08), transparent 28%),
+    radial-gradient(circle at 90% 18%, rgba(255, 210, 80, 0.045), transparent 26%),
+    linear-gradient(180deg, #050505 0%, #080808 50%, #050505 100%);
+  color: var(--aura-warm);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.20;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(200, 151, 42, 0.42);
+  color: #fff8df;
+}
+
+@layer components {
+  .container-aura {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.34em] text-aura-goldLight/80;
+  }
+
+  .section-title {
+    @apply font-display text-4xl font-normal leading-tight text-aura-warmLight sm:text-5xl lg:text-6xl;
+  }
+
+  .section-copy {
+    @apply text-sm font-light leading-7 tracking-[0.045em] text-aura-warm/65 sm:text-base;
+  }
+
+  .gold-line {
+    @apply h-px w-10 bg-aura-gold/80;
+  }
+
+  .premium-card {
+    @apply border border-aura-line bg-white/[0.025] shadow-aura backdrop-blur-sm transition duration-500 hover:border-aura-gold/55 hover:bg-white/[0.045];
+  }
+
+  .premium-input {
+    @apply w-full rounded-none border border-aura-gold/25 bg-black/45 px-4 py-3 text-sm font-light tracking-[0.08em] text-aura-warm outline-none transition placeholder:text-aura-warm/30 focus:border-aura-goldLight/70 focus:bg-black/60;
+  }
+
+  .gold-button {
+    @apply inline-flex items-center justify-center border border-aura-gold bg-aura-gold px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.26em] text-aura-black transition duration-300 hover:border-aura-goldLight hover:bg-aura-goldLight hover:shadow-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-aura-goldLight focus-visible:ring-offset-2 focus-visible:ring-offset-aura-black;
+  }
+
+  .outline-button {
+    @apply inline-flex items-center justify-center border border-aura-gold/45 bg-black/20 px-6 py-3 text-[10px] font-medium uppercase tracking-[0.26em] text-aura-warm transition duration-300 hover:border-aura-goldLight hover:text-aura-goldLight focus:outline-none focus-visible:ring-2 focus-visible:ring-aura-goldLight focus-visible:ring-offset-2 focus-visible:ring-offset-aura-black;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
